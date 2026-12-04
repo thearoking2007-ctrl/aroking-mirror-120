@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Warning banner background — dark amber fill with orange-yellow left border effect -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Full background -->
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="#1AFFD600" /> <!-- colorWarning at 10% opacity -->
+            <corners android:radius="6dp" />
+        </shape>
+    </item>
+    <!-- Left accent stripe via inset trick -->
+    <item android:right="0dp" android:top="0dp" android:bottom="0dp"
+        android:width="3dp">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/colorWarning" />
+            <corners android:topLeftRadius="6dp" android:bottomLeftRadius="6dp" />
+        </shape>
+    </item>
+</layer-list>

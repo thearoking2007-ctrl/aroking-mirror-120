@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- ─── Permissions ─────────────────────────────────────────────────────── -->
+
+    <!-- Required for keeping MirrorService alive while screen capture is active -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+
+    <!-- Required on API 34+ for foreground services that use MediaProjection -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" />
+
+    <!-- Required on API 34+ for foreground services that capture audio in background -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
+
+    <!-- AudioRecord fallback when AudioPlaybackCapture is unavailable / denied -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+
+    <!-- Loopback TCP transport to the PC side -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <!-- Optional: auto-reconnect after device reboot (adb reverse persists via script) -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
+    <!-- Show foreground-service notification on API 33+ -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!-- ─── Application ──────────────────────────────────────────────────────── -->
+    <application
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@drawable/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@drawable/ic_launcher"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.ArokingMirror"
+        tools:targetApi="31">
+
+        <!-- ─── Main Activity ─────────────────────────────────────────────── -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:screenOrientation="portrait"
+            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:theme="@style/Theme.ArokingMirror">
+
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- ─── Mirror Foreground Service ────────────────────────────────── -->
+        <!--
+             foregroundServiceType="mediaProjection|microphone" is mandatory when capturing
+             screen and internal audio on API 29+ / Android 14+ HyperOS.
+        -->
+        <service
+            android:name=".MirrorService"
+            android:exported="false"
+            android:foregroundServiceType="mediaProjection|microphone" />
+
+    </application>
+
+</manifest>

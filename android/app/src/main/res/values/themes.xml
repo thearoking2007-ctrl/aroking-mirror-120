@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    AROKING MIRROR 120 — Material 3 Dark Gaming Theme
+    Base: Theme.Material3.Dark
+-->
+<resources>
+
+    <!-- ════════════════════════════════════════════════════════════════════
+         Base application theme
+         ════════════════════════════════════════════════════════════════════ -->
+    <style name="Theme.ArokingMirror" parent="Theme.Material3.Dark">
+
+        <!-- ── Material 3 color roles ───────────────────────────────────── -->
+        <item name="colorPrimary">@color/colorPrimary</item>
+        <item name="colorOnPrimary">@color/colorOnPrimary</item>
+        <item name="colorPrimaryContainer">@color/colorPrimaryVariant</item>
+        <item name="colorOnPrimaryContainer">@color/colorOnPrimary</item>
+
+        <item name="colorSecondary">@color/colorSecondary</item>
+        <item name="colorOnSecondary">@color/colorOnSecondary</item>
+        <item name="colorSecondaryContainer">@color/colorSecondaryVariant</item>
+        <item name="colorOnSecondaryContainer">@color/colorOnSecondary</item>
+
+        <!-- ── Window / background ──────────────────────────────────────── -->
+        <item name="android:colorBackground">@color/colorBackground</item>
+        <item name="colorSurface">@color/colorSurface</item>
+        <item name="colorOnSurface">@color/colorOnSurface</item>
+        <item name="colorSurfaceVariant">@color/colorSurfaceVariant</item>
+        <item name="colorOnSurfaceVariant">@color/colorOnSurfaceVariant</item>
+
+        <!-- ── Semantic colors ──────────────────────────────────────────── -->
+        <item name="colorError">@color/colorError</item>
+        <item name="colorOnError">@color/white</item>
+
+        <!-- ── Status / navigation bars ─────────────────────────────────── -->
+        <item name="android:statusBarColor">@color/colorBackground</item>
+        <item name="android:navigationBarColor">@color/colorBackground</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+
+        <!-- ── Typography (keep system default; override per-widget) ─────── -->
+        <item name="android:fontFamily">sans-serif</item>
+
+        <!-- ── Shape ────────────────────────────────────────────────────── -->
+        <item name="shapeAppearanceSmallComponent">@style/ShapeAppearance.ArokingMirror.SmallComponent</item>
+        <item name="shapeAppearanceMediumComponent">@style/ShapeAppearance.ArokingMirror.MediumComponent</item>
+        <item name="shapeAppearanceLargeComponent">@style/ShapeAppearance.ArokingMirror.LargeComponent</item>
+
+        <!-- ── Material Card defaults ────────────────────────────────────── -->
+        <item name="materialCardViewStyle">@style/Widget.ArokingMirror.CardView</item>
+
+        <!-- ── Button defaults ──────────────────────────────────────────── -->
+        <item name="materialButtonStyle">@style/Widget.ArokingMirror.Button</item>
+
+    </style>
+
+    <!-- ════════════════════════════════════════════════════════════════════
+         Shape appearances
+         ════════════════════════════════════════════════════════════════════ -->
+    <style name="ShapeAppearance.ArokingMirror.SmallComponent" parent="ShapeAppearance.Material3.SmallComponent">
+        <item name="cornerSize">6dp</item>
+    </style>
+
+    <style name="ShapeAppearance.ArokingMirror.MediumComponent" parent="ShapeAppearance.Material3.MediumComponent">
+        <item name="cornerSize">10dp</item>
+    </style>
+
+    <style name="ShapeAppearance.ArokingMirror.LargeComponent" parent="ShapeAppearance.Material3.LargeComponent">
+        <item name="cornerSize">14dp</item>
+    </style>
+
+    <!-- ════════════════════════════════════════════════════════════════════
+         Card view — dark surface with subtle orange stroke
+         ════════════════════════════════════════════════════════════════════ -->
+    <style name="Widget.ArokingMirror.CardView" parent="Widget.Material3.CardView.Elevated">
+        <item name="cardBackgroundColor">@color/colorSurface</item>
+        <item name="cardElevation">0dp</item>
+        <item name="strokeColor">@color/colorDivider</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.ArokingMirror.MediumComponent</item>
+    </style>
+
+    <!-- ════════════════════════════════════════════════════════════════════
+         Primary orange button
+         ════════════════════════════════════════════════════════════════════ -->
+    <style name="Widget.ArokingMirror.Button" parent="Widget.Material3.Button">
+        <item name="backgroundTint">@color/colorPrimary</item>
+        <item name="android:textColor">@color/colorOnPrimary</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">0.08</item>
+        <item name="cornerRadius">8dp</item>
+        <item name="rippleColor">@color/colorRipple</item>
+    </style>
+
+    <!-- Outlined / secondary button (STOP MIRRORING) -->
+    <style name="Widget.ArokingMirror.Button.Outlined" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="strokeColor">@color/colorPrimary</item>
+        <item name="android:textColor">@color/colorPrimary</item>
+        <item name="android:textStyle">bold</item>
+        <item name="cornerRadius">8dp</item>
+        <item name="rippleColor">@color/colorRipple</item>
+    </style>
+
+    <!-- Gaming Protection button — red-orange accent -->
+    <style name="Widget.ArokingMirror.Button.Gaming" parent="Widget.Material3.Button">
+        <item name="backgroundTint">@color/colorGaming</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="android:textStyle">bold</item>
+        <item name="cornerRadius">8dp</item>
+    </style>
+
+    <!-- ════════════════════════════════════════════════════════════════════
+         Text styles
+         ════════════════════════════════════════════════════════════════════ -->
+    <!-- Screen title -->
+    <style name="TextAppearance.ArokingMirror.Title" parent="TextAppearance.Material3.HeadlineSmall">
+        <item name="android:textColor">@color/colorPrimary</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">0.12</item>
+    </style>
+
+    <!-- Section header -->
+    <style name="TextAppearance.ArokingMirror.SectionHeader" parent="TextAppearance.Material3.LabelLarge">
+        <item name="android:textColor">@color/colorOnSurfaceVariant</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:letterSpacing">0.1</item>
+    </style>
+
+    <!-- Stat value (large mono number) -->
+    <style name="TextAppearance.ArokingMirror.StatValue" parent="TextAppearance.Material3.TitleMedium">
+        <item name="android:textColor">@color/colorPrimary</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:fontFamily">monospace</item>
+    </style>
+
+    <!-- Stat label -->
+    <style name="TextAppearance.ArokingMirror.StatLabel" parent="TextAppearance.Material3.BodySmall">
+        <item name="android:textColor">@color/colorOnSurfaceVariant</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:letterSpacing">0.08</item>
+    </style>
+
+    <!-- Version badge -->
+    <style name="TextAppearance.ArokingMirror.Badge" parent="TextAppearance.Material3.LabelSmall">
+        <item name="android:textColor">@color/colorBackground</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <!-- Software encoder warning -->
+    <style name="TextAppearance.ArokingMirror.Warning" parent="TextAppearance.Material3.LabelMedium">
+        <item name="android:textColor">@color/colorWarning</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <!-- ════════════════════════════════════════════════════════════════════
+         Splash / no-action-bar variant (used by SplashActivity if added later)
+         ════════════════════════════════════════════════════════════════════ -->
+    <style name="Theme.ArokingMirror.NoActionBar" parent="Theme.ArokingMirror">
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+    </style>
+
+</resources>

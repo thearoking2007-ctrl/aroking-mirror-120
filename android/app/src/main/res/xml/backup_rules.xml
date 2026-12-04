@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Full-backup rules (pre-Android 12, android:fullBackupContent).
+    Exclude mirror settings from cloud; they are USB/IP dependent.
+-->
+<full-backup-content>
+    <exclude domain="sharedpref" path="mirror_prefs.xml" />
+    <exclude domain="database" path="." />
+</full-backup-content>

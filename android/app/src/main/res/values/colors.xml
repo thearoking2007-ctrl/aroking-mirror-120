@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    AROKING MIRROR 120 — Color Palette
+    Dark gaming theme built on Material 3.
+    All colors are referenced from themes.xml via ?attr/color* attributes.
+-->
+<resources>
+    <!-- ── Brand / Primary ──────────────────────────────────────────────── -->
+    <color name="colorPrimary">#FF6B00</color>       <!-- Vivid orange — CTAs, active states -->
+    <color name="colorPrimaryVariant">#CC5500</color> <!-- Darker orange — pressed / ripple -->
+    <color name="colorSecondary">#FF8C00</color>     <!-- Amber-orange — accent labels -->
+    <color name="colorSecondaryVariant">#E07B00</color>
+
+    <!-- ── Backgrounds / Surfaces ───────────────────────────────────────── -->
+    <color name="colorBackground">#0A0A0A</color>    <!-- Near-black window background -->
+    <color name="colorSurface">#141414</color>       <!-- Cards, bottom sheets -->
+    <color name="colorSurfaceVariant">#1E1E1E</color><!-- Elevated surface / input fills -->
+    <color name="colorSurfaceContainer">#1A1A1A</color>
+
+    <!-- ── On-colors (foreground on the above) ──────────────────────────── -->
+    <color name="colorOnPrimary">#FFFFFF</color>
+    <color name="colorOnSecondary">#FFFFFF</color>
+    <color name="colorOnBackground">#E0E0E0</color>
+    <color name="colorOnSurface">#E0E0E0</color>
+    <color name="colorOnSurfaceVariant">#A0A0A0</color>
+
+    <!-- ── Accent ────────────────────────────────────────────────────────── -->
+    <color name="colorAccent">#FF8C00</color>        <!-- Spinner rings, seek-bar thumb -->
+
+    <!-- ── Semantic states ──────────────────────────────────────────────── -->
+    <color name="colorSuccess">#00C853</color>       <!-- USB connected, capture running -->
+    <color name="colorWarning">#FFD600</color>       <!-- Software encoder warning -->
+    <color name="colorError">#FF1744</color>         <!-- Error / disconnected states -->
+
+    <!-- ── Gaming-specific ──────────────────────────────────────────────── -->
+    <color name="colorGaming">#FF3D00</color>        <!-- Gaming Protection toggle highlight -->
+    <color name="colorGamingDim">#8B1A00</color>     <!-- Inactive gaming badge -->
+
+    <!-- ── Utility ──────────────────────────────────────────────────────── -->
+    <color name="colorDivider">#2A2A2A</color>
+    <color name="colorRipple">#33FF6B00</color>      <!-- Orange ripple at 20% opacity -->
+    <color name="colorDisabled">#404040</color>
+    <color name="colorDisabledText">#616161</color>
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+</resources>

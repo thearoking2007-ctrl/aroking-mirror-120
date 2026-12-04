@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AROKING MIRROR 120 — Instant Receiver</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background-color: #0A0A0A;
+            color: #E0E0E0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            width: 100vw;
+            height: 100vh;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+        }
+        header {
+            flex-shrink: 0;
+            background-color: #141414;
+            border-bottom: 1px solid #282828;
+            padding: 8px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 10;
+        }
+        /* Automatically hide header in fullscreen for true immersive borderless gaming */
+        :fullscreen header,
+        :-webkit-full-screen header {
+            display: none !important;
+        }
+        :fullscreen #container,
+        :-webkit-full-screen #container {
+            width: 100vw !important;
+            height: 100vh !important;
+            padding: 0 !important;
+            margin: 0 !important;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .brand h1 {
+            font-size: 14px;
+            letter-spacing: 1.5px;
+            font-weight: 800;
+            color: #FF6B00;
+        }
+        .badge {
+            background: #FF6B00;
+            color: #000;
+            font-size: 10px;
+            font-weight: 800;
+            padding: 2px 6px;
+            border-radius: 10px;
+        }
+        .hud-stats {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            font-size: 12px;
+            font-family: monospace;
+        }
+        .hud-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .hud-label {
+            color: #888;
+        }
+        .hud-val {
+            color: #00E676;
+            font-weight: bold;
+        }
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: #FF3D00;
+            display: inline-block;
+        }
+        .status-dot.connected {
+            background-color: #00E676;
+            box-shadow: 0 0 8px #00E676;
+        }
+        #container {
+            flex: 1 1 0%;
+            min-width: 0;
+            min-height: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #000;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+        canvas {
+            display: block;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 0 35px rgba(0, 0, 0, 0.95);
+            image-rendering: auto; /* High fidelity bilinear interpolation for gaming */
+        }
+        .placeholder {
+            position: absolute;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            color: #666;
+            text-align: center;
+        }
+        .placeholder h2 {
+            font-size: 18px;
+            color: #AAA;
+        }
+        .btn {
+            background: #FF6B00;
+            color: #000;
+            font-weight: bold;
+            border: none;
+            padding: 6px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+        .btn:hover {
+            background: #FF8C00;
+        }
+        #audioBanner {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #FF6B00;
+            color: #000;
+            font-weight: 800;
+            font-size: 13px;
+            padding: 10px 24px;
+            border-radius: 25px;
+            box-shadow: 0 0 25px rgba(255, 107, 0, 0.8);
+            cursor: pointer;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            letter-spacing: 0.5px;
+            animation: pulseBanner 1.8s infinite;
+        }
+        @keyframes pulseBanner {
+            0% { transform: translateX(-50%) scale(1); opacity: 0.95; }
+            50% { transform: translateX(-50%) scale(1.05); opacity: 1; }
+            100% { transform: translateX(-50%) scale(1); opacity: 0.95; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="brand">
+            <span class="status-dot" id="statusDot"></span>
+            <h1>AROKING MIRROR 120</h1>
+            <span class="badge">NATIVE 120 FPS</span>
+        </div>
+        <div class="hud-stats">
+            <div class="hud-item"><span class="hud-label">FPS:</span><span class="hud-val" id="valFps">0.0</span></div>
+            <div class="hud-item"><span class="hud-label">LATENCY:</span><span class="hud-val" id="valLatency">0 ms</span></div>
+            <div class="hud-item"><span class="hud-label">BITRATE:</span><span class="hud-val" id="valBitrate">0.0 Mbps</span></div>
+            <div class="hud-item"><span class="hud-label">AUDIO:</span><span class="hud-val" id="valAudio" style="color:#FFA000;">Standby</span></div>
+            <button class="btn" id="btnAudio" style="background:#222;color:#FFA000;border:1px solid #333;">🔊 Audio: Click to Enable</button>
+            <button class="btn" id="btnFullscreen">Fullscreen (F11)</button>
+        </div>
+    </header>
+
+    <div id="container">
+        <canvas id="viewCanvas"></canvas>
+        <div class="placeholder" id="placeholder">
+            <h2>Waiting for Android stream...</h2>
+            <p>1. Connect your Redmi Note 14 Pro via USB</p>
+            <p>2. Tap <strong>START MIRRORING</strong> in the app</p>
+        </div>
+        <div id="audioBanner">🔊 CLICK ANYWHERE TO UNMUTE GAME AUDIO</div>
+    </div>
+
+    <script>
+        const container = document.getElementById('container');
+        const canvas = document.getElementById('viewCanvas');
+        const ctx = canvas.getContext('2d', { alpha: false, desynchronized: true });
+        const placeholder = document.getElementById('placeholder');
+        const statusDot = document.getElementById('statusDot');
+        const valFps = document.getElementById('valFps');
+        const valLatency = document.getElementById('valLatency');
+        const valBitrate = document.getElementById('valBitrate');
+        const valAudio = document.getElementById('valAudio');
+        const btnFullscreen = document.getElementById('btnFullscreen');
+        const btnAudio = document.getElementById('btnAudio');
+        const audioBanner = document.getElementById('audioBanner');
+
+        // Web Audio API for ultra-low latency direct PCM streaming
+        let audioCtx = null;
+        let audioGain = null;
+        let audioNextPlayTime = 0;
+        let audioMuted = false;
+        let lastAudioPacketTime = 0;
+
+        function updateAudioUi() {
+            if (audioMuted) {
+                btnAudio.textContent = '🔇 Audio: OFF (Muted)';
+                btnAudio.style.color = '#FF3D00';
+                valAudio.textContent = 'Muted';
+                valAudio.style.color = '#FF3D00';
+                if (audioBanner) audioBanner.style.display = 'none';
+            } else if (!audioCtx || audioCtx.state !== 'running') {
+                btnAudio.textContent = '⚠️ Audio: Click to Unmute';
+                btnAudio.style.color = '#FFA000';
+                valAudio.textContent = 'Click to Unmute';
+                valAudio.style.color = '#FFA000';
+                if (audioBanner) audioBanner.style.display = 'flex';
+            } else {
+                btnAudio.textContent = '🔊 Audio: ON';
+                btnAudio.style.color = '#00E676';
+                valAudio.textContent = '48kHz Stereo';
+                valAudio.style.color = '#00E676';
+                if (audioBanner) audioBanner.style.display = 'none';
+            }
+        }
+
+        function ensureAudioContext() {
+            try {
+                if (!audioCtx) {
+                    const AudioClass = window.AudioContext || window.webkitAudioContext;
+                    if (AudioClass) {
+                        audioCtx = new AudioClass({ sampleRate: 48000, latencyHint: 'interactive' });
+                        audioGain = audioCtx.createGain();
+                        audioGain.gain.value = 1.0;
+                        audioGain.connect(audioCtx.destination);
+                    }
+                }
+                if (audioCtx && audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+            } catch (err) {
+                console.warn('[AudioContext Error]', err);
+            }
+            updateAudioUi();
+        }
+
+        btnAudio.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (!audioCtx || audioCtx.state !== 'running') {
+                audioMuted = false;
+                ensureAudioContext();
+            } else {
+                audioMuted = !audioMuted;
+                if (audioGain) {
+                    audioGain.gain.value = audioMuted ? 0 : 1.0;
+                }
+                updateAudioUi();
+            }
+        });
+
+        if (audioBanner) {
+            audioBanner.addEventListener('click', (e) => {
+                e.stopPropagation();
+                audioMuted = false;
+                ensureAudioContext();
+            });
+        }
+
+        window.addEventListener('click', ensureAudioContext, { once: false });
+        window.addEventListener('keydown', ensureAudioContext, { once: false });
+        window.addEventListener('touchstart', ensureAudioContext, { once: false });
+
+        let aspectW = 16;
+        let aspectH = 9;
+
+        function rescaleCanvas() {
+            const availW = container.clientWidth;
+            const availH = container.clientHeight;
+            if (availW <= 0 || availH <= 0 || aspectW <= 0 || aspectH <= 0) return;
+
+            const scale = Math.min(availW / aspectW, availH / aspectH);
+            const renderW = Math.round(aspectW * scale);
+            const renderH = Math.round(aspectH * scale);
+
+            canvas.style.width = renderW + 'px';
+            canvas.style.height = renderH + 'px';
+        }
+
+        window.addEventListener('resize', rescaleCanvas);
+        container.addEventListener('dblclick', () => btnFullscreen.click());
+
+        btnFullscreen.addEventListener('click', () => {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen();
+            } else {
+                document.exitFullscreen();
+            }
+            setTimeout(rescaleCanvas, 100);
+        });
+
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'F11') {
+                e.preventDefault();
+                btnFullscreen.click();
+            }
+        });
+
+        let frameCount = 0;
+        let lastFpsTime = performance.now();
+        let bytesCount = 0;
+        let lastBytesTime = performance.now();
+
+        // WebCodecs VideoDecoder
+        let decoder = null;
+        let decoderConfigured = false;
+        let hasReceivedKeyframe = false;
+
+        function initDecoder() {
+            if (!('VideoDecoder' in window)) {
+                alert('WebCodecs is not supported in this browser. Please use Google Chrome, Brave, or Microsoft Edge.');
+                return false;
+            }
+
+            if (decoder && decoder.state !== 'closed') {
+                try { decoder.close(); } catch (_) {}
+            }
+            decoder = null;
+            decoderConfigured = false;
+            hasReceivedKeyframe = false;
+
+            decoder = new VideoDecoder({
+                output: (frame) => {
+                    placeholder.style.display = 'none';
+                    statusDot.classList.add('connected');
+
+                    if (canvas.width !== frame.displayWidth || canvas.height !== frame.displayHeight) {
+                        canvas.width = frame.displayWidth;
+                        canvas.height = frame.displayHeight;
+                        aspectW = frame.displayWidth;
+                        aspectH = frame.displayHeight;
+                        rescaleCanvas();
+                    }
+
+                    ctx.drawImage(frame, 0, 0, canvas.width, canvas.height);
+
+                    // Track latency
+                    const nowUs = performance.now() * 1000;
+                    if (frame.timestamp) {
+                        const latMs = Math.max(0, (nowUs - frame.timestamp) / 1000);
+                        if (latMs < 1000) {
+                            valLatency.textContent = Math.round(latMs) + ' ms';
+                        }
+                    }
+
+                    frame.close();
+                    frameCount++;
+                },
+                error: (e) => {
+                    console.error('[WebCodecs Decoder Error]', e);
+                    setTimeout(initDecoder, 500);
+                }
+            });
+
+            try {
+                decoder.configure({
+                    codec: 'avc1.420028', // H.264 Baseline Profile
+                    hardwareAcceleration: 'prefer-hardware',
+                    optimizeForLatency: true
+                });
+                decoderConfigured = true;
+                return true;
+            } catch (err) {
+                console.error('[Decoder configure error]', err);
+                return false;
+            }
+        }
+
+        // Telemetry update interval
+        setInterval(() => {
+            const now = performance.now();
+            const elapsedS = (now - lastFpsTime) / 1000;
+            if (elapsedS >= 0.5) {
+                const fps = (frameCount / elapsedS).toFixed(1);
+                valFps.textContent = fps;
+                frameCount = 0;
+                lastFpsTime = now;
+            }
+
+            const elapsedBytesS = (now - lastBytesTime) / 1000;
+            if (elapsedBytesS >= 0.5) {
+                const mbps = ((bytesCount * 8) / (elapsedBytesS * 1000000)).toFixed(1);
+                valBitrate.textContent = mbps + ' Mbps';
+                bytesCount = 0;
+                lastBytesTime = now;
+            }
+        }, 500);
+
+        // Protocol parser constants
+        const ARKM_MAGIC = 0x41524B4D;
+        const HEADER_SIZE = 23;
+        const TRAILER_SIZE = 2;
+
+        const RING_CAPACITY = 8 * 1024 * 1024; // 8MB pre-allocated static buffer (Zero-GC)
+        const ring = new Uint8Array(RING_CAPACITY);
+        let writePos = 0;
+        let readPos = 0;
+
+        function processStream() {
+            while (writePos - readPos >= HEADER_SIZE + TRAILER_SIZE) {
+                // Check for ARKM magic at readPos
+                const m0 = ring[readPos];
+                const m1 = ring[readPos + 1];
+                const m2 = ring[readPos + 2];
+                const m3 = ring[readPos + 3];
+                const isMagic = (m0 === 0x41 && m1 === 0x52 && m2 === 0x4B && m3 === 0x4D);
+
+                if (!isMagic) {
+                    // Resync: search for magic
+                    let found = -1;
+                    for (let i = readPos + 1; i <= writePos - 4; i++) {
+                        if (ring[i] === 0x41 && ring[i + 1] === 0x52 && ring[i + 2] === 0x4B && ring[i + 3] === 0x4D) {
+                            found = i;
+                            break;
+                        }
+                    }
+                    if (found !== -1) {
+                        readPos = found;
+                    } else {
+                        // Discard scanned bytes except the last 3 in case magic is split across chunks
+                        readPos = Math.max(readPos, writePos - 3);
+                        break;
+                    }
+                }
+
+                if (writePos - readPos < HEADER_SIZE + TRAILER_SIZE) break;
+
+                const type = ring[readPos + 4];
+                const flags = ring[readPos + 5];
+                const streamId = ring[readPos + 6];
+
+                const tsHigh = ((ring[readPos + 11] << 24) | (ring[readPos + 12] << 16) | (ring[readPos + 13] << 8) | ring[readPos + 14]) >>> 0;
+                const tsLow  = ((ring[readPos + 15] << 24) | (ring[readPos + 16] << 16) | (ring[readPos + 17] << 8) | ring[readPos + 18]) >>> 0;
+                const timestampUs = (tsHigh * 4294967296) + tsLow;
+
+                const payloadSize = ((ring[readPos + 19] << 24) | (ring[readPos + 20] << 16) | (ring[readPos + 21] << 8) | ring[readPos + 22]) >>> 0;
+                if (payloadSize > 4 * 1024 * 1024) {
+                    // Sanity check: corrupted packet length, discard and seek next magic
+                    readPos += 4;
+                    continue;
+                }
+
+                const totalNeeded = HEADER_SIZE + payloadSize + TRAILER_SIZE;
+                if (writePos - readPos < totalNeeded) {
+                    // Full packet not yet available, wait for next network chunk
+                    break;
+                }
+
+                if (type === 0x01) { // Video packet
+                    const isKeyframe = (flags & 0x01) !== 0;
+
+                    if (!hasReceivedKeyframe) {
+                        if (isKeyframe) {
+                            hasReceivedKeyframe = true;
+                            console.log('[WebCodecs] Initial sync keyframe locked!');
+                        }
+                    }
+
+                    if (hasReceivedKeyframe && decoder && decoder.state === 'configured') {
+                        try {
+                            // Zero-copy subarray slice into preallocated buffer
+                            const payload = ring.subarray(readPos + HEADER_SIZE, readPos + HEADER_SIZE + payloadSize);
+                            const chunk = new EncodedVideoChunk({
+                                type: isKeyframe ? 'key' : 'delta',
+                                timestamp: timestampUs,
+                                data: payload
+                            });
+                            decoder.decode(chunk);
+                        } catch (err) {
+                            console.warn('[Decoder chunk error]', err);
+                            if (decoder.state === 'closed') {
+                                initDecoder();
+                            }
+                        }
+                    }
+                } else if (type === 0x02) { // Direct PCM Audio packet (48000Hz, 16-bit Stereo LE)
+                    lastAudioPacketTime = performance.now();
+                    if (audioCtx && audioCtx.state === 'running' && !audioMuted && payloadSize >= 4) {
+                        try {
+                            const numSamples = Math.floor(payloadSize / 4);
+                            const audioBuffer = audioCtx.createBuffer(2, numSamples, 48000);
+                            const left = audioBuffer.getChannelData(0);
+                            const right = audioBuffer.getChannelData(1);
+
+                            const view = new DataView(ring.buffer, ring.byteOffset + readPos + HEADER_SIZE, payloadSize);
+                            for (let i = 0; i < numSamples; i++) {
+                                left[i]  = view.getInt16(i * 4, true) / 32768.0;
+                                right[i] = view.getInt16(i * 4 + 2, true) / 32768.0;
+                            }
+
+                            const source = audioCtx.createBufferSource();
+                            source.buffer = audioBuffer;
+                            if (audioGain) {
+                                source.connect(audioGain);
+                            } else {
+                                source.connect(audioCtx.destination);
+                            }
+
+                            const now = audioCtx.currentTime;
+                            const minLeadTime = 0.025; // 25ms lead time prevents all WASAPI underflow glitches
+                            if (audioNextPlayTime < now) {
+                                audioNextPlayTime = now + minLeadTime;
+                            } else if (audioNextPlayTime > now + 0.075) {
+                                // Clamp delay to 25ms so game audio never drifts
+                                audioNextPlayTime = now + minLeadTime;
+                            }
+                            source.start(audioNextPlayTime);
+                            audioNextPlayTime += audioBuffer.duration;
+                        } catch (err) {
+                            console.warn('[Audio playback error]', err);
+                        }
+                    } else if (!audioMuted && (!audioCtx || audioCtx.state !== 'running')) {
+                        // Notify user visually that audio packets are actively waiting to be played
+                        if (audioBanner && audioBanner.style.display !== 'flex') {
+                            audioBanner.style.display = 'flex';
+                        }
+                    }
+                }
+
+                readPos += totalNeeded;
+            }
+
+            // Compact buffer when read position passes 4MB
+            if (readPos > 4 * 1024 * 1024 || (writePos - readPos === 0)) {
+                const remaining = writePos - readPos;
+                if (remaining > 0) {
+                    ring.copyWithin(0, readPos, writePos);
+                }
+                writePos = remaining;
+                readPos = 0;
+            }
+        }
+
+        async function startStreaming() {
+            if (!initDecoder()) return;
+
+            try {
+                const response = await fetch('/stream');
+                const reader = response.body.getReader();
+
+                while (true) {
+                    const { done, value } = await reader.read();
+                    if (done) break;
+                    if (value) {
+                        bytesCount += value.byteLength;
+                        if (writePos + value.byteLength > RING_CAPACITY) {
+                            const remaining = writePos - readPos;
+                            if (remaining > 0) ring.copyWithin(0, readPos, writePos);
+                            writePos = remaining;
+                            readPos = 0;
+                        }
+                        ring.set(value, writePos);
+                        writePos += value.byteLength;
+                        processStream();
+                    }
+                }
+            } catch (err) {
+                console.log('[Stream disconnected]', err);
+                statusDot.classList.remove('connected');
+                setTimeout(startStreaming, 2000);
+            }
+        }
+
+        startStreaming();
+    </script>
+</body>
+</html>
+

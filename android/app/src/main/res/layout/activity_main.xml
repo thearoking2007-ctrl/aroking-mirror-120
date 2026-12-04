@@ -1,0 +1,689 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    AROKING MIRROR 120 — activity_main.xml
+    Dark gaming UI built with ConstraintLayout.
+
+    Layout sections (top → bottom):
+      1. Header bar    — title + version badge
+      2. Status card   — USB / mirror state indicator
+      3. Control strip — CONNECT USB / START / STOP buttons
+      4. Settings card — profile tabs, resolution, FPS, bitrate, audio, gaming protection
+      5. Stats card    — live telemetry dashboard + software-encoder warning banner
+-->
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/colorBackground"
+    android:fillViewport="true"
+    android:scrollbars="none">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/rootConstraint"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingHorizontal="16dp"
+        android:paddingTop="16dp"
+        android:paddingBottom="32dp">
+
+        <!-- ══════════════════════════════════════════════════════════════════
+             1. HEADER BAR
+             ══════════════════════════════════════════════════════════════════ -->
+
+        <!-- App title -->
+        <TextView
+            android:id="@+id/tvAppTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="@string/app_name"
+            android:textAppearance="@style/TextAppearance.ArokingMirror.Title"
+            android:textSize="20sp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintEnd_toStartOf="@+id/tvVersionBadge" />
+
+        <!-- Version badge — orange pill -->
+        <TextView
+            android:id="@+id/tvVersionBadge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/app_version"
+            android:textAppearance="@style/TextAppearance.ArokingMirror.Badge"
+            android:background="@drawable/bg_badge_orange"
+            android:paddingHorizontal="8dp"
+            android:paddingVertical="3dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@id/tvAppTitle"
+            app:layout_constraintBottom_toBottomOf="@id/tvAppTitle" />
+
+        <!-- Tagline -->
+        <TextView
+            android:id="@+id/tvTagline"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/app_tagline"
+            android:textAppearance="@style/TextAppearance.ArokingMirror.SectionHeader"
+            android:textSize="11sp"
+            app:layout_constraintStart_toStartOf="@id/tvAppTitle"
+            app:layout_constraintTop_toBottomOf="@id/tvAppTitle"
+            android:layout_marginTop="2dp" />
+
+        <!-- ══════════════════════════════════════════════════════════════════
+             2. STATUS CARD
+             ══════════════════════════════════════════════════════════════════ -->
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardStatus"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            app:cardBackgroundColor="@color/colorSurface"
+            app:strokeColor="@color/colorDivider"
+            app:strokeWidth="1dp"
+            app:cardCornerRadius="10dp"
+            app:cardElevation="0dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvTagline">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingHorizontal="16dp"
+                android:paddingVertical="12dp">
+
+                <!-- Section label -->
+                <TextView
+                    android:id="@+id/tvStatusLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/status_label"
+                    android:textAppearance="@style/TextAppearance.ArokingMirror.SectionHeader"
+                    android:textSize="10sp"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <!-- Animated status dot -->
+                <View
+                    android:id="@+id/viewStatusDot"
+                    android:layout_width="10dp"
+                    android:layout_height="10dp"
+                    android:layout_marginTop="10dp"
+                    android:background="@drawable/bg_status_dot"
+                    android:contentDescription="@string/cd_status_dot"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/tvStatusLabel" />
+
+                <!-- Status text -->
+                <TextView
+                    android:id="@+id/tvStatusText"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:text="@string/status_disconnected"
+                    android:textAppearance="?attr/textAppearanceBodyMedium"
+                    android:textColor="@color/colorError"
+                    android:textStyle="bold"
+                    app:layout_constraintStart_toEndOf="@id/viewStatusDot"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="@id/viewStatusDot"
+                    app:layout_constraintBottom_toBottomOf="@id/viewStatusDot"
+                    tools:text="USB Connected" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- ══════════════════════════════════════════════════════════════════
+             3. CONTROL BUTTONS
+             ══════════════════════════════════════════════════════════════════ -->
+
+        <!-- CONNECT USB -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnConnectUsb"
+            style="@style/Widget.ArokingMirror.Button"
+            android:layout_width="0dp"
+            android:layout_height="52dp"
+            android:layout_marginTop="12dp"
+            android:text="@string/btn_connect_usb"
+            android:textSize="14sp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/cardStatus"
+            app:icon="@android:drawable/ic_menu_share"
+            app:iconGravity="textStart"
+            app:iconPadding="8dp" />
+
+        <!-- START MIRRORING -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnStartMirroring"
+            style="@style/Widget.ArokingMirror.Button"
+            android:layout_width="0dp"
+            android:layout_height="52dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginEnd="6dp"
+            android:text="@string/btn_start_mirroring"
+            android:textSize="13sp"
+            android:enabled="true"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toStartOf="@+id/btnStopMirroring"
+            app:layout_constraintTop_toBottomOf="@id/btnConnectUsb" />
+
+        <!-- STOP MIRRORING -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnStopMirroring"
+            style="@style/Widget.ArokingMirror.Button.Outlined"
+            android:layout_width="0dp"
+            android:layout_height="52dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginStart="6dp"
+            android:text="@string/btn_stop_mirroring"
+            android:textSize="13sp"
+            android:enabled="false"
+            app:layout_constraintStart_toEndOf="@id/btnStartMirroring"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/btnConnectUsb" />
+
+        <!-- ══════════════════════════════════════════════════════════════════
+             4. SETTINGS CARD
+             ══════════════════════════════════════════════════════════════════ -->
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardSettings"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            app:cardBackgroundColor="@color/colorSurface"
+            app:strokeColor="@color/colorDivider"
+            app:strokeWidth="1dp"
+            app:cardCornerRadius="10dp"
+            app:cardElevation="0dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/btnStopMirroring">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingHorizontal="16dp"
+                android:paddingTop="14dp"
+                android:paddingBottom="16dp">
+
+                <!-- Section header -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/section_settings"
+                    android:textAppearance="@style/TextAppearance.ArokingMirror.SectionHeader"
+                    android:textSize="10sp"
+                    android:layout_marginBottom="12dp" />
+
+                <!-- ── 4a. Profile selector ───────────────────────────────── -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/profile_label"
+                    android:textAppearance="@style/TextAppearance.ArokingMirror.StatLabel"
+                    android:textSize="10sp"
+                    android:layout_marginBottom="6dp" />
+
+                <com.google.android.material.button.MaterialButtonToggleGroup
+                    android:id="@+id/toggleGroupProfile"
+                    android:layout_width="match_parent"
+                    android:layout_height="40dp"
+                    app:singleSelection="true"
+                    app:selectionRequired="true"
+                    android:layout_marginBottom="16dp">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnProfileCompetitive"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:text="@string/profile_competitive"
+                        android:textSize="10sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/selector_profile_text"
+                        app:strokeColor="@color/colorPrimary" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnProfileBalanced"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:text="@string/profile_balanced"
+                        android:textSize="10sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/selector_profile_text"
+                        app:strokeColor="@color/colorPrimary" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnProfileHighQuality"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:text="@string/profile_high_quality"
+                        android:textSize="10sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/selector_profile_text"
+                        app:strokeColor="@color/colorPrimary" />
+
+                </com.google.android.material.button.MaterialButtonToggleGroup>
+
+                <!-- ── 4b. Resolution spinner ─────────────────────────────── -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/label_resolution"
+                    android:textAppearance="@style/TextAppearance.ArokingMirror.StatLabel"
+                    android:textSize="10sp"
+                    android:layout_marginBottom="4dp" />
+
+                <Spinner
+                    android:id="@+id/spinnerResolution"
+                    android:layout_width="match_parent"
+                    android:layout_height="44dp"
+                    android:background="@drawable/bg_spinner"
+                    android:entries="@array/resolution_options"
+                    android:paddingHorizontal="12dp"
+                    android:popupBackground="@color/colorSurfaceVariant"
+                    android:layout_marginBottom="14dp" />
+
+                <!-- ── 4c. FPS spinner ────────────────────────────────────── -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/label_fps"
+                    android:textAppearance="@style/TextAppearance.ArokingMirror.StatLabel"
+                    android:textSize="10sp"
+                    android:layout_marginBottom="4dp" />
+
+                <Spinner
+                    android:id="@+id/spinnerFps"
+                    android:layout_width="match_parent"
+                    android:layout_height="44dp"
+                    android:background="@drawable/bg_spinner"
+                    android:entries="@array/fps_options"
+                    android:paddingHorizontal="12dp"
+                    android:popupBackground="@color/colorSurfaceVariant"
+                    android:layout_marginBottom="14dp" />
+
+                <!-- ── 4d. Bitrate seekbar ────────────────────────────────── -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginBottom="4dp">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/label_bitrate"
+                        android:textAppearance="@style/TextAppearance.ArokingMirror.StatLabel"
+                        android:textSize="10sp" />
+
+                    <TextView
+                        android:id="@+id/tvBitrateValue"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textAppearance="@style/TextAppearance.ArokingMirror.StatValue"
+                        android:textSize="13sp"
+                        android:text="16 Mbps"
+                        tools:text="16 Mbps" />
+                </LinearLayout>
+
+                <SeekBar
+                    android:id="@+id/seekBitrate"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:max="26"
+                    android:progress="12"
+                    android:progressTint="@color/colorPrimary"
+                    android:thumbTint="@color/colorAccent"
+                    android:layout_marginBottom="4dp" />
+
+                <!-- Min / Max labels -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginBottom="16dp">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/bitrate_min"
+                        android:textAppearance="@style/TextAppearance.ArokingMirror.StatLabel"
+                        android:textSize="9sp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/bitrate_max"
+                        android:textAppearance="@style/TextAppearance.ArokingMirror.StatLabel"
+                        android:textSize="9sp" />
+                </LinearLayout>
+
+                <!-- Divider -->
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="@color/colorDivider"
+                    android:layout_marginBottom="14dp" />
+
+                <!-- ── 4e. Audio toggle ───────────────────────────────────── -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginBottom="12dp">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/label_audio"
+                        android:textAppearance="?attr/textAppearanceBodyMedium"
+                        android:textColor="@color/colorOnSurface" />
+
+                    <com.google.android.material.materialswitch.MaterialSwitch
+                        android:id="@+id/switchAudio"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:checked="true"
+                        app:thumbTint="@color/colorPrimary"
+                        app:trackTint="@color/colorPrimaryVariant" />
+                </LinearLayout>
+
+                <!-- Divider -->
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="@color/colorDivider"
+                    android:layout_marginBottom="14dp" />
+
+                <!-- ── 4f. Gaming Protection toggle ──────────────────────── -->
+                <!--
+                     This is the most prominent toggle — styled with a red-orange
+                     tinted background to distinguish it as a performance-critical
+                     feature. When active, the card background glows via a drawable.
+                -->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/cardGamingProtection"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:cardBackgroundColor="@color/colorGamingDim"
+                    app:cardCornerRadius="8dp"
+                    app:cardElevation="0dp"
+                    app:strokeColor="@color/colorGaming"
+                    app:strokeWidth="1dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:paddingHorizontal="12dp"
+                        android:paddingVertical="10dp">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/label_gaming_protection"
+                                android:textAppearance="?attr/textAppearanceBodyMedium"
+                                android:textColor="@color/colorGaming"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/gaming_protection_hint"
+                                android:textAppearance="@style/TextAppearance.ArokingMirror.StatLabel"
+                                android:textSize="10sp"
+                                android:layout_marginTop="2dp" />
+                        </LinearLayout>
+
+                        <com.google.android.material.materialswitch.MaterialSwitch
+                            android:id="@+id/switchGamingProtection"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:checked="false"
+                            app:thumbTint="@color/colorGaming"
+                            app:trackTint="@color/colorGamingDim" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- ══════════════════════════════════════════════════════════════════
+             5. STATS DASHBOARD CARD
+             ══════════════════════════════════════════════════════════════════ -->
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardStats"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            app:cardBackgroundColor="@color/colorSurface"
+            app:strokeColor="@color/colorDivider"
+            app:strokeWidth="1dp"
+            app:cardCornerRadius="10dp"
+            app:cardElevation="0dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/cardSettings">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingHorizontal="16dp"
+                android:paddingTop="14dp"
+                android:paddingBottom="16dp">
+
+                <!-- Section header -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/section_stats"
+                    android:textAppearance="@style/TextAppearance.ArokingMirror.SectionHeader"
+                    android:textSize="10sp"
+                    android:layout_marginBottom="12dp" />
+
+                <!-- ── Stat row 1: Source FPS | Encoded FPS ─────────────── -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginBottom="12dp">
+
+                    <!-- Source FPS -->
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:gravity="center_horizontal"
+                        android:background="@drawable/bg_stat_tile"
+                        android:paddingVertical="10dp"
+                        android:layout_marginEnd="6dp">
+
+                        <TextView
+                            android:id="@+id/tvStatSourceFps"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/stat_placeholder"
+                            android:textAppearance="@style/TextAppearance.ArokingMirror.StatValue"
+                            android:textSize="22sp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/stat_source_fps"
+                            android:textAppearance="@style/TextAppearance.ArokingMirror.StatLabel"
+                            android:textSize="9sp"
+                            android:layout_marginTop="2dp" />
+                    </LinearLayout>
+
+                    <!-- Encoded FPS -->
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:gravity="center_horizontal"
+                        android:background="@drawable/bg_stat_tile"
+                        android:paddingVertical="10dp"
+                        android:layout_marginStart="6dp">
+
+                        <TextView
+                            android:id="@+id/tvStatEncodedFps"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/stat_placeholder"
+                            android:textAppearance="@style/TextAppearance.ArokingMirror.StatValue"
+                            android:textSize="22sp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/stat_encoded_fps"
+                            android:textAppearance="@style/TextAppearance.ArokingMirror.StatLabel"
+                            android:textSize="9sp"
+                            android:layout_marginTop="2dp" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- ── Stat row 2: Bitrate | Latency | Temperature ────────── -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <!-- Bitrate kbps -->
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:gravity="center_horizontal"
+                        android:background="@drawable/bg_stat_tile"
+                        android:paddingVertical="10dp"
+                        android:layout_marginEnd="4dp">
+
+                        <TextView
+                            android:id="@+id/tvStatBitrate"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/stat_placeholder"
+                            android:textAppearance="@style/TextAppearance.ArokingMirror.StatValue"
+                            android:textSize="18sp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/stat_bitrate_kbps"
+                            android:textAppearance="@style/TextAppearance.ArokingMirror.StatLabel"
+                            android:textSize="9sp"
+                            android:layout_marginTop="2dp" />
+                    </LinearLayout>
+
+                    <!-- Latency ms -->
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:gravity="center_horizontal"
+                        android:background="@drawable/bg_stat_tile"
+                        android:paddingVertical="10dp"
+                        android:layout_marginHorizontal="4dp">
+
+                        <TextView
+                            android:id="@+id/tvStatLatency"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/stat_placeholder"
+                            android:textAppearance="@style/TextAppearance.ArokingMirror.StatValue"
+                            android:textSize="18sp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/stat_latency_ms"
+                            android:textAppearance="@style/TextAppearance.ArokingMirror.StatLabel"
+                            android:textSize="9sp"
+                            android:layout_marginTop="2dp" />
+                    </LinearLayout>
+
+                    <!-- Temperature °C -->
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:gravity="center_horizontal"
+                        android:background="@drawable/bg_stat_tile"
+                        android:paddingVertical="10dp"
+                        android:layout_marginStart="4dp">
+
+                        <TextView
+                            android:id="@+id/tvStatTemperature"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/stat_placeholder"
+                            android:textAppearance="@style/TextAppearance.ArokingMirror.StatValue"
+                            android:textSize="18sp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/stat_temperature"
+                            android:textAppearance="@style/TextAppearance.ArokingMirror.StatLabel"
+                            android:textSize="9sp"
+                            android:layout_marginTop="2dp" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- ── Software Encoder Warning Banner (hidden by default) ── -->
+                <LinearLayout
+                    android:id="@+id/bannerSoftwareEncoder"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:background="@drawable/bg_warning_banner"
+                    android:paddingHorizontal="12dp"
+                    android:paddingVertical="10dp"
+                    android:layout_marginTop="12dp"
+                    android:visibility="gone"
+                    tools:visibility="visible">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/warn_software_encoder"
+                        android:textAppearance="@style/TextAppearance.ArokingMirror.Warning"
+                        android:textSize="11sp" />
+                </LinearLayout>
+
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</ScrollView>

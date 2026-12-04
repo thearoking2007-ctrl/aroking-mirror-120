@@ -1,0 +1,24 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#FF0A0A0A"
+        android:pathData="M0,0h108v108h-108z"/>
+    <!-- Outer orange ring -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFF6B00"
+        android:strokeWidth="4"
+        android:pathData="M54,14 A40,40 0 1,1 53.99,14 Z"/>
+    <!-- Inner stylized monitor screen -->
+    <path
+        android:fillColor="#FFFF6B00"
+        android:pathData="M32,32 h44 v28 h-44 z M36,36 v20 h36 v-20 z M48,60 h12 v6 h-12 z M42,66 h24 v3 h-24 z"/>
+    <!-- Fast lightning bolt / 120 FPS arrow -->
+    <path
+        android:fillColor="#FFFF8C00"
+        android:pathData="M56,38 L46,50 h8 l-4,10 14,-14 h-8 z"/>
+</vector>
+
